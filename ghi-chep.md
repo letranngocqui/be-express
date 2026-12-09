@@ -1,0 +1,32 @@
+# Ghi chép bài tập Express Core tối 25/11
+
+Học viên: Lê Trần Ngọc Quí. Database riêng: `express-letranngocqui` trên cùng cluster với `mongodb_ex_1`. URI được lấy từ `.env` của bài MongoDB trước, đổi tên biến `MONGODB_URI` thành `MONGO_URL` cho đúng cấu hình dự án. `.env` được Git bỏ qua.
+
+## Chuẩn bị và cách kiểm chứng
+
+- Node.js v24.19.0; Express 5.3.0.
+- Giữ nguyên hai commit đã có (`Initial commit`, `set up folder be-express`) làm bản gốc, không khởi tạo lại repo hoặc viết lại lịch sử.
+- Chạy bản gốc: `node kiem-tra.js` → **PASS 9, FAIL 9**, đúng trạng thái đề mô tả.
+- Các ghi chép dưới đây do Codex phân tích và kiểm chứng bằng request/script. Không có thao tác đặt breakpoint trong VS Code; cột “Dừng ở” ghi vị trí nên đặt để học viên tự thực hành. Cột “Em đoán” là giả thuyết phân tích của Codex, không phải lời khẳng định học viên đã tự đoán trước khi xem lời giải.
+
+## Bài 1: bảng dò bug
+
+Số dòng trong bảng là của mã gốc `47e3020`; bản cuối có thể thay đổi số dòng khi thêm bài 2.
+
+| Bước FAIL | Em đoán (giả thuyết của Codex) | Dừng ở file:dòng (đề xuất) | Sửa ở file:dòng (bản gốc) | Cũ → mới |
+|---|---|---|---|---|
+| 2 | `/count` bị route động hiểu là id, nên chạy `getById` | `server/controllers/product-controller.js:46`, xem `req.params.id === 'count'` | `server/routes/product-routes.js:10` | Chuyển `router.get('/count', ...)` lên trước `router.get('/:id', ...)` |
+| 7, 8, 9, 12, 13, 14 | Controller chạy trước JSON parser, `req.body` chưa có | `server/controllers/product-controller.js:55`, xem `req.body` | `server/app.js:15` | Chuyển `app.use(express.json())` lên trước các router |
+| 9 (sau khi sửa parser) | Express bỏ qua error middleware vì hàm chỉ có 3 tham số | `server/middlewares/error-handler.js:6`, kiểm tra `err.type` | `server/middlewares/error-handler.js:5` | `(err, req, res)` → `(err, req, res, next)` |
+| 10 | Gửi 401 chưa dừng luồng JavaScript; `next()` vẫn gọi controller xoá | `server/controllers/product-controller.js:104`; `server/middlewares/require-token.js:6` | `server/middlewares/require-token.js:6` | Thêm `return` trước `res.status(401).json(...)` |
+| 15 | Mount `/orders` cộng thêm `/orders/:id` thành URL lặp | `server/routes/order-routes.js:10`, xem URL router | `server/routes/order-routes.js:10` | `router.get('/orders/:id', ...)` → `router.get('/:id', ...)` |
+
+## Tài liệu đã đối chiếu
+
+- [Express routing](https://expressjs.com/en/guide/routing/)
+- [Using middleware](https://expressjs.com/en/guide/using-middleware/)
+- [Error handling](https://expressjs.com/en/guide/error-handling/)
+- [Morgan](https://github.com/expressjs/morgan)
+- [Multer](https://github.com/expressjs/multer)
+- [Static files](https://expressjs.com/en/starter/static-files/)
+- [CORS middleware](https://github.com/expressjs/cors)
