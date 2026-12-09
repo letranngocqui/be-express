@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>so-sanh.js — kết quả thực chạy</title>
+<style>body{margin:24px;background:#101820;color:#e6edf3;font-family:Consolas,monospace}h1{font-size:22px;color:#72e5ac;margin:0 0 12px}p{font-size:12px;color:#b3c1cd}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.55}</style>
+<h1>so-sanh.js — kết quả thực chạy</h1><p>so-sanh.js | express-letranngocqui | 2026-12-09T11:00:19.276Z | exit 0</p><pre>Express: http://127.0.0.1:51425   Node thuần: http://127.0.0.1:51444
+
+giống  1. GET /products  -&gt; Express 200, Node thuần 200
+giống  2. GET /products?limit=2&amp;page=2&amp;sort=price  -&gt; Express 200, Node thuần 200
+giống  3. GET /products?limit=3&amp;sort=-price  -&gt; Express 200, Node thuần 200
+giống  4. GET /products?page=0  -&gt; Express 400, Node thuần 400
+giống  5. GET /products/count  -&gt; Express 200, Node thuần 200
+giống  6. GET /products/000000000000000000000003  -&gt; Express 200, Node thuần 200
+giống  7. GET /products/000000000000000000000099  -&gt; Express 404, Node thuần 404
+giống  8. GET /products/abc  -&gt; Express 404, Node thuần 404
+giống  9. POST /products body {&quot;name&quot;: &quot;Ghim bấm&quot;, &quot;price&quot;: 3000, (có token)  -&gt; Express 400, Node thuần 400
+giống  10. POST /products body {&quot;name&quot;: &quot;Ghim bấm&quot;, &quot;price&quot;: 3000} (có token)  -&gt; Express 400, Node thuần 400
+giống  11. PATCH /products/000000000000000000000011/stock body {&quot;change&quot;: -100} (có token)  -&gt; Express 409, Node thuần 409
+giống  12. GET /orders/000000000000000000000201 (có token)  -&gt; Express 200, Node thuần 200
+giống  13. GET /orders/000000000000000000000201  -&gt; Express 401, Node thuần 401
+giống  14. GET /reports/revenue (có token)  -&gt; Express 200, Node thuần 200
+giống  15. GET /reports/revenue  -&gt; Express 401, Node thuần 401
+giống  16. GET /khong-co  -&gt; Express 404, Node thuần 404
+
+Giống 16, khác 0.
+</pre></html>

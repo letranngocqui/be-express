@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>kiem-tra-btvn.js — kết quả thực chạy</title>
+<style>body{margin:24px;background:#101820;color:#e6edf3;font-family:Consolas,monospace}h1{font-size:22px;color:#72e5ac;margin:0 0 12px}p{font-size:12px;color:#b3c1cd}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.55}</style>
+<h1>kiem-tra-btvn.js — kết quả thực chạy</h1><p>kiem-tra-btvn.js | express-letranngocqui | 2026-12-09T11:00:17.623Z | exit 0</p><pre>Kiểm tra bài về nhà trên http://127.0.0.1:51425, database &quot;express-letranngocqui&quot;
+
+PASS  1. POST /products/&lt;id 3&gt;/image gửi ảnh PNG, có token: 200, imageUrl /uploads/..., DB lưu imageUrl  -&gt; 200
+PASS  2. GET imageUrl vừa nhận: trả đúng file đã gửi, Content-Type image/png  -&gt; 200
+PASS  3. POST ảnh 2MB: 400, JSON có message  -&gt; 400
+PASS  4. POST file text thay vì ảnh: 400, JSON có message  -&gt; 400
+PASS  5. POST ảnh không có token: 401  -&gt; 401
+PASS  6. POST ảnh cho product &lt;id 99&gt; (không có): 404, không để lại file trong uploads/  -&gt; 404
+PASS  7. GET /products với Origin http://localhost:5173: có Access-Control-Allow-Origin http://localhost:5173  -&gt; 200
+PASS  8. GET /products với Origin http://localhost:4000: không có Access-Control-Allow-Origin  -&gt; 200
+PASS  9. OPTIONS /products (preflight của POST có authorization, content-type): 204 và đủ header cho phép  -&gt; 204
+
+PASS 9, FAIL 0.
+</pre></html>

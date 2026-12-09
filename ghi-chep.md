@@ -71,6 +71,14 @@ Sau static: bài 1 **PASS 18, FAIL 0**; bài 2 **PASS 7, FAIL 2**, bước 2 tr�
 
 Sau CORS: **PASS 18, FAIL 0**; **PASS 9, FAIL 0**; **Giống 16, khác 0**. OPTIONS trả 204, origin 5173 có header cho phép; origin 4000 không có `Access-Control-Allow-Origin`.
 
+## Chạy lại và bằng chứng
+
+- `npm start`: chạy server port 3000. `npm test`: tự mở server ở port trống, chạy tuần tự các script chấm gốc rồi đóng kết nối. Có thể chọn `npm run test:core`, `npm run test:homework`, `npm run test:comparison`.
+- Log và bản HTML nguyên kết quả thực chạy nằm trong `docs/verification/`; ảnh dựng từ chính log được lưu thành `pass-18.png`, `pass-9.png`. Đây không phải ảnh chụp terminal: trình duyệt tự động chặn mở file báo cáo cục bộ nên dùng cách dựng ảnh từ văn bản log.
+- Khi cài dependency, npm báo 3 cảnh báo từ MongoDB driver 7.5.x bên trong `mongodb-memory-server-core`. Đã dùng override để công cụ này dùng chung MongoDB driver 7.10.0 với app, giữ major version của công cụ. Cài sạch xác nhận **0 vulnerabilities**.
+- Không thay đổi các script chấm, dữ liệu mẫu hoặc server Node thuần. Các script chấm trả dữ liệu về 12 product (11 active), 3 customer, 6 order, và dọn ảnh upload của chúng.
+- `.env` và ảnh upload được Git bỏ qua. Các commit ở repo cục bộ; việc đăng tin Discord do học viên thực hiện.
+
 ## Tài liệu đã đối chiếu
 
 - [Express routing](https://expressjs.com/en/guide/routing/)

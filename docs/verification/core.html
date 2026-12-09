@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>kiem-tra.js — kết quả thực chạy</title>
+<style>body{margin:24px;background:#101820;color:#e6edf3;font-family:Consolas,monospace}h1{font-size:22px;color:#72e5ac;margin:0 0 12px}p{font-size:12px;color:#b3c1cd}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.55}</style>
+<h1>kiem-tra.js — kết quả thực chạy</h1><p>kiem-tra.js | express-letranngocqui | 2026-12-09T11:00:12.955Z | exit 0</p><pre>Kiểm tra http://127.0.0.1:51425, database &quot;express-letranngocqui&quot;
+
+PASS  1. GET /products: 11 product, không lộ cost  -&gt; 200
+PASS  2. GET /products/count: count 11  -&gt; 200
+PASS  3. GET /products/&lt;id 3&gt;: &quot;Bìa hồ sơ&quot;  -&gt; 200
+PASS  4. GET /products/&lt;id 99&gt;: 404 &quot;Không có product này&quot;  -&gt; 404
+PASS  5. GET /products?limit=2&amp;page=2&amp;sort=price: Bút bi, Hồ dán  -&gt; 200
+PASS  6. GET /products?page=0: 400  -&gt; 400
+PASS  7. POST /products đủ name, price, stock: 201 và DB có product mới  -&gt; 201
+PASS  8. POST /products thiếu stock: 400 &quot;Cần đủ name, price và stock&quot;  -&gt; 400
+PASS  9. POST /products body JSON hỏng: 400, JSON &quot;Body không phải JSON hợp lệ&quot;  -&gt; 400
+PASS  10. DELETE /products/&lt;id 1&gt; không có token: 401 và Bút bi vẫn còn trong DB  -&gt; 401
+PASS  11. DELETE /products/&lt;id 1&gt; có token: 204 và DB đánh dấu deleted true  -&gt; 204
+PASS  12. PATCH /products/&lt;id 11&gt;/stock change -100 (kho còn 10): 409  -&gt; 409
+PASS  13. POST /orders DH-900 mua 2 Bút bi: 201 và Bút bi còn 98  -&gt; 201
+PASS  14. POST /orders trùng mã DH-201 (đã có): 409  -&gt; 409
+PASS  15. GET /orders/&lt;id 201&gt; có token: 200, đơn DH-201  -&gt; 200
+PASS  16. GET /orders/&lt;id 201&gt; không có token: 401  -&gt; 401
+PASS  17. GET /reports/revenue: An 104000, Bình 34000  -&gt; 200
+PASS  18. GET /khong-co: 404, JSON &quot;Không tìm thấy route&quot;  -&gt; 404
+
+PASS 18, FAIL 0.
+</pre></html>
