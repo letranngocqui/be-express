@@ -21,6 +21,29 @@ Số dòng trong bảng là của mã gốc `47e3020`; bản cuối có thể th
 | 10 | Gửi 401 chưa dừng luồng JavaScript; `next()` vẫn gọi controller xoá | `server/controllers/product-controller.js:104`; `server/middlewares/require-token.js:6` | `server/middlewares/require-token.js:6` | Thêm `return` trước `res.status(401).json(...)` |
 | 15 | Mount `/orders` cộng thêm `/orders/:id` thành URL lặp | `server/routes/order-routes.js:10`, xem URL router | `server/routes/order-routes.js:10` | `router.get('/orders/:id', ...)` → `router.get('/:id', ...)` |
 
+## Bài 1: kết quả sau từng commit
+
+| Thay đổi | Kết quả `kiem-tra.js` |
+|---|---|
+| Bản gốc | PASS 9, FAIL 9 |
+| Sửa thứ tự `/count` | PASS 10, FAIL 8 |
+| Đưa JSON parser lên trước router | PASS 15, FAIL 3 |
+| Error middleware đủ 4 tham số | PASS 16, FAIL 2 |
+| Dừng sau 401 | PASS 17, FAIL 1 |
+| Bỏ lặp prefix `/orders` | PASS 18, FAIL 0 |
+
+Sau bug cuối, `so-sanh.js`: **Giống 16, khác 0**. Demo middleware đã chạy đủ 5 tình huống: treo vì thiếu `next()`, gửi hai response, lỗi async, error handler thiếu tham số, wildcard Express 5.
+
+## Bài 2
+
+Trước khi triển khai: `kiem-tra-btvn.js` **PASS 2, FAIL 7**, đúng đề. Cài `morgan`, `multer`, `cors`; `express.static` có sẵn.
+
+### 1. Morgan
+
+- `dev` in thêm status HTTP, thời gian phản hồi (ms), độ dài body response (byte) và màu theo status. Logger cũ chỉ in method và URL.
+- Mặc định Morgan ghi log khi response kết thúc, lúc đó đã biết status và header độ dài. `response-time` đo từ lúc nhận request tới khi ghi header. Nếu bật `immediate: true`, Morgan ghi ngay khi request tới nên chưa có dữ liệu response.
+- Thay `logRequest` bằng `app.use(morgan('dev'))` và xoá `server/middlewares/log-request.js`.
+
 ## Tài liệu đã đối chiếu
 
 - [Express routing](https://expressjs.com/en/guide/routing/)
