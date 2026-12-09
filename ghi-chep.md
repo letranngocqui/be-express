@@ -54,6 +54,14 @@ Trước khi triển khai: `kiem-tra-btvn.js` **PASS 2, FAIL 7**, đúng đề. 
 
 Sau Morgan: bài 1 **PASS 18, FAIL 0**, log có status/thời gian/độ dài. Sau Multer: bài 1 vẫn **PASS 18, FAIL 0**; bài 2 **PASS 6, FAIL 3**, đạt các bước upload 1, 3, 4, 5, 6; còn static và CORS.
 
+### 3. express.static
+
+- `app.use('/uploads', express.static(UPLOAD_DIR))` ánh xạ `GET /uploads/a.png` tới `server/uploads/a.png`. Prefix `/uploads` là URL mount, không được cộng thêm vào đường dẫn thư mục gốc lần nữa.
+- Dùng đường dẫn tuyệt đối dựa trên `__dirname`, nên chạy từ folder gốc hay `cd server` đều đúng. Middleware này đứng trước `notFound` và không yêu cầu token.
+- Express chọn Content-Type theo phần mở rộng qua thư viện MIME: `.png` → `image/png`, `.jpg` → `image/jpeg`, `.gif` → `image/gif`, `.webp` → `image/webp`. Vì vậy tên file do Multer tạo phải có đuôi đúng; không chỉ giữ tên ngẫu nhiên không đuôi.
+
+Sau static: bài 1 **PASS 18, FAIL 0**; bài 2 **PASS 7, FAIL 2**, bước 2 trả đúng file PNG 77 byte và `Content-Type: image/png`; chỉ còn CORS.
+
 ## Tài liệu đã đối chiếu
 
 - [Express routing](https://expressjs.com/en/guide/routing/)
