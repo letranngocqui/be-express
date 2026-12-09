@@ -1,4 +1,5 @@
 const productRepository = require('../repositories/product-repository');
+const fs = require('node:fs/promises');
 
 function bodyError(body) {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return 'Body phải là một object';
@@ -109,4 +110,23 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, count, getById, create, update, changeStock, remove };
+async function uploadImage(req, res) {
+  if (!req.file) {
+    return res.status(400).json({ message: 'Cần gửi một ảnh ở field image' });
+  }
+
+  let product;
+  try {
+    product = await productRepository.updateImage(req.params.id, `/uploads/${req.file.filename}`);
+  } catch (err) {
+    await fs.unlink(req.file.path);
+    throw err;
+  }
+  if (!product) {
+    await fs.unlink(req.file.path);
+    return res.status(404).json({ message: 'Không có product này' });
+  }
+  res.json(product);
+}
+
+module.exports = { list, count, getById, create, update, changeStock, remove, uploadImage };

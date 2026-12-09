@@ -44,6 +44,16 @@ Trước khi triển khai: `kiem-tra-btvn.js` **PASS 2, FAIL 7**, đúng đề. 
 - Mặc định Morgan ghi log khi response kết thúc, lúc đó đã biết status và header độ dài. `response-time` đo từ lúc nhận request tới khi ghi header. Nếu bật `immediate: true`, Morgan ghi ngay khi request tới nên chưa có dữ liệu response.
 - Thay `logRequest` bằng `app.use(morgan('dev'))` và xoá `server/middlewares/log-request.js`.
 
+### 2. Multer
+
+- Body upload là `multipart/form-data`: nhiều phần ngăn bằng boundary, mỗi phần có header và dữ liệu riêng. `express.json()` chỉ xử lý JSON theo Content-Type nên không đọc định dạng này.
+- Route dùng `requireToken` trước `uploadImage`, rồi controller. Multer `.single('image')` lưu thông tin file trong `req.file`; DiskStorage dùng tên UUID và đuôi theo MIME png/jpeg/gif/webp, không dùng đường dẫn tên file do client gửi.
+- `limits.fileSize = 1024 * 1024`; vượt giới hạn sinh `MulterError`, code `LIMIT_FILE_SIZE`. `fileFilter` chuyển lỗi `INVALID_IMAGE_TYPE` qua callback. Express đưa các lỗi đó tới error middleware cuối app, trả 400 JSON có `message`.
+- Nếu thiếu file hoặc gửi sai field: 400. Token thiếu/sai: 401 trước khi có file được lưu.
+- Controller gọi hàm repository `updateImage`, ghi `imageUrl` và trả product 200. Product không tồn tại, id không hợp lệ hoặc đã xoá mềm: xoá file vừa lưu bằng `fs.promises.unlink(req.file.path)`, trả 404. Nếu ghi DB thất bại cũng dọn file trước khi chuyển lỗi đi.
+
+Sau Morgan: bài 1 **PASS 18, FAIL 0**, log có status/thời gian/độ dài. Sau Multer: bài 1 vẫn **PASS 18, FAIL 0**; bài 2 **PASS 6, FAIL 3**, đạt các bước upload 1, 3, 4, 5, 6; còn static và CORS.
+
 ## Tài liệu đã đối chiếu
 
 - [Express routing](https://expressjs.com/en/guide/routing/)

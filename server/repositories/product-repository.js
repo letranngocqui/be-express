@@ -50,4 +50,8 @@ async function remove(id) {
   return result.matchedCount === 1;
 }
 
-module.exports = { findAll, count, findById, create, update, changeStock, remove };
+async function updateImage(id, imageUrl) {
+  return update(id, { imageUrl });
+}
+
+module.exports = { findAll, count, findById, create, update, changeStock, remove, updateImage };
