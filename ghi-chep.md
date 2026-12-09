@@ -62,6 +62,15 @@ Sau Morgan: bài 1 **PASS 18, FAIL 0**, log có status/thời gian/độ dài. S
 
 Sau static: bài 1 **PASS 18, FAIL 0**; bài 2 **PASS 7, FAIL 2**, bước 2 trả đúng file PNG 77 byte và `Content-Type: image/png`; chỉ còn CORS.
 
+### 4. CORS
+
+- Trình duyệt thực thi Same-Origin Policy/CORS, quyết định JavaScript phía FE có được đọc response hay không. Node `fetch` trong script chấm không áp quy tắc này. API vẫn cần token riêng để bảo vệ thao tác ghi.
+- Preflight là request `OPTIONS` do trình duyệt gửi trước request thật khi dùng method/header không thuộc nhóm đơn giản, chẳng hạn `PATCH`, `DELETE`, `Authorization` hoặc `Content-Type: application/json`. Nó gửi Origin, method và danh sách header định dùng để hỏi server có cho phép không.
+- Với `origin: 'http://localhost:5173'`, thư viện gắn cố định header Allow-Origin đó cả khi request đến từ origin 4000; trình duyệt vẫn không cho origin 4000 đọc vì header không khớp. Nhưng đề yêu cầu origin khác **không có header**, nên dùng `origin: ['http://localhost:5173']`: thư viện so khớp origin, chỉ gắn header khi được phép.
+- CORS đặt trước JSON parser, static và các router. App-level `cors()` tự xử lý preflight 204 và các header Allow-Methods/Allow-Headers; không cần thêm wildcard route vốn khác cú pháp giữa Express 4 và 5.
+
+Sau CORS: **PASS 18, FAIL 0**; **PASS 9, FAIL 0**; **Giống 16, khác 0**. OPTIONS trả 204, origin 5173 có header cho phép; origin 4000 không có `Access-Control-Allow-Origin`.
+
 ## Tài liệu đã đối chiếu
 
 - [Express routing](https://expressjs.com/en/guide/routing/)
